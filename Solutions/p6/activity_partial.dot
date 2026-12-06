@@ -1,0 +1,121 @@
+
+digraph G {
+    graph [
+        rankdir=TB,
+        bgcolor="white",
+        pad=0.2,
+        nodesep=0.3,
+        ranksep=0.4
+    ];
+
+    node [
+        shape=box,
+        style="rounded,filled",
+        fontname="Times New Roman",
+        fontsize=11,
+        color="#2F5597",
+        fillcolor="#EAF2F8",
+        margin="0.15,0.10"
+    ];
+
+    edge [
+        fontname="Times New Roman",
+        fontsize=9,
+        color="#555555"
+    ];
+
+    start [
+        label="Начало",
+        shape=oval,
+        fillcolor="#E2F0D9",
+        color="#548235"
+    ];
+
+    end [
+        label="Завершение",
+        shape=oval,
+        fillcolor="#FCE4D6",
+        color="#C65911"
+    ];
+
+    n1 [
+        label="Получить параметры заявки:\nналичие персональных данных,\nуровень риска, сумму и срочность",
+        shape=parallelogram,
+        fillcolor="#E4DFEC",
+        color="#7030A0"
+    ];
+
+    n2 [
+        label="Заявка содержит\nперсональные данные?",
+        shape=diamond,
+        fillcolor="#FFF2CC",
+        color="#BF9000"
+    ];
+
+    n3 [
+        label="Проверить уровень риска\nзаявки",
+        fillcolor="#D9EAD3",
+        color="#38761D"
+    ];
+
+    n4 [
+        label="Уровень риска HIGH?",
+        shape=diamond,
+        fillcolor="#FFF2CC",
+        color="#BF9000"
+    ];
+
+    n5 [
+        label="Проверить сумму заявки:\nсумма >= 500 000?",
+        shape=diamond,
+        fillcolor="#FFF2CC",
+        color="#BF9000"
+    ];
+
+    n6 [
+        label="Заявка срочная?",
+        shape=diamond,
+        fillcolor="#FFF2CC",
+        color="#BF9000"
+    ];
+
+    n7 [
+        label="Назначить маршрут STANDARD",
+        fillcolor="#D9EAD3",
+        color="#38761D"
+    ];
+
+    n8 [
+        label="Сформировать итоговый маршрут\nс учётом выявленных требований",
+        fillcolor="#E4DFEC",
+        color="#7030A0"
+    ];
+
+    n9 [
+        label="Вернуть маршрут согласования",
+        fillcolor="#D9EAD3",
+        color="#38761D"
+    ];
+
+    start -> n1;
+    n1 -> n2;
+
+    n2 -> n8 [label="Да:\nSECURITY_REVIEW"];
+    n2 -> n3 [label="Нет"];
+
+    n3 -> n4;
+
+    n4 -> n8 [label="Да:\nDIRECTOR_REVIEW"];
+    n4 -> n5 [label="Нет"];
+
+    n5 -> n8 [label="Да:\nFINANCE_REVIEW"];
+    n5 -> n6 [label="Нет"];
+
+    n6 -> n8 [label="Да:\nFAST_TRACK"];
+    n6 -> n7 [label="Нет"];
+
+    n7 -> n8;
+
+    n8 -> n9;
+    n9 -> end;
+}
