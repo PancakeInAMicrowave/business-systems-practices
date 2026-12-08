@@ -1,0 +1,76 @@
+digraph C {
+    graph [
+        rankdir=TB,
+        bgcolor="white",
+        pad=0.2,
+        nodesep=0.35,
+        ranksep=0.4
+    ];
+
+    node [
+        shape=record,
+        style="filled",
+        fontname="Times New Roman",
+        fontsize=10,
+        color="#2F5597",
+        fillcolor="#F7FBFF"
+    ];
+
+    edge [
+        fontname="Times New Roman",
+        fontsize=9,
+        color="#555555"
+    ];
+
+    t [
+        label="{BusinessTrip\nАлгоритм управления командировкой|
+        - id: String\l
+        - employee: Employee\l
+        - start: LocalDate\l
+        - end: LocalDate\l
+        - status: TripStatus\l
+        - rejectionReason: String\l|
+        + submit(): проверить статус DRAFT; установить SUBMITTED\l
+        + approve(): проверить статус SUBMITTED; установить APPROVED\l
+        + reject(String): проверить статус SUBMITTED и корректность reason; сохранить reason; установить REJECTED\l
+        + cancel(): проверить статус DRAFT, SUBMITTED или APPROVED; установить CANCELLED\l
+        + complete(LocalDate): проверить today != null; статус APPROVED; today больше равно end; установить COMPLETED\l
+        }",
+        fillcolor="#FDE9E7",
+        color="#C00000"
+    ];
+
+    st [
+        label="{TripStatus||
+        DRAFT\l
+        SUBMITTED\l
+        APPROVED\l
+        REJECTED\l
+        CANCELLED\l
+        COMPLETED\l
+        }",
+        fillcolor="#F7FBFF",
+        color="#2F5597"
+    ];
+
+    sv [
+        label="{BusinessTripService\nАлгоритм управления заявками||
+        + create(...): проверить входные данные; создать BusinessTrip; проверить уникальность id; сохранить объект; вернуть созданную командировку\l
+        + findByStatus(TripStatus): проверить status != null; получить список командировок; отфильтровать по статусу; вернуть список\l
+        }",
+        fillcolor="#FDE9E7",
+        color="#C00000"
+    ];
+
+    t -> st [
+        label="1",
+        style=dashed,
+        arrowhead=open
+    ];
+
+    sv -> t [
+        label="manages",
+        style=dashed,
+        arrowhead=open
+    ];
+}
